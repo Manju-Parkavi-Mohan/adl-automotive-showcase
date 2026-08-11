@@ -31,6 +31,7 @@ import { Route as Char123LangChar125AccountWishlistRouteImport } from './routes/
 import { Route as Char123LangChar125AccountRegisterRouteImport } from './routes/{-$lang}/account.register'
 import { Route as Char123LangChar125AccountLoginRouteImport } from './routes/{-$lang}/account.login'
 import { Route as Char123LangChar125AccountForgotPasswordRouteImport } from './routes/{-$lang}/account.forgot-password'
+import { Route as ApiPublicFeaturedProductsRouteImport } from './routes/api/public/featured-products'
 import { Route as Char123LangChar125AccountOrdersOrderIdRouteImport } from './routes/{-$lang}/account.orders.$orderId'
 import { Route as ApiPublicWebhooksPaypalRouteImport } from './routes/api/public/webhooks/paypal'
 
@@ -158,6 +159,12 @@ const Char123LangChar125AccountForgotPasswordRoute =
     path: '/forgot-password',
     getParentRoute: () => Char123LangChar125AccountRoute,
   } as any)
+const ApiPublicFeaturedProductsRoute =
+  ApiPublicFeaturedProductsRouteImport.update({
+    id: '/api/public/featured-products',
+    path: '/api/public/featured-products',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const Char123LangChar125AccountOrdersOrderIdRoute =
   Char123LangChar125AccountOrdersOrderIdRouteImport.update({
     id: '/orders/$orderId',
@@ -183,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/products': typeof Char123LangChar125ProductsRouteWithChildren
   '/{-$lang}/terms': typeof Char123LangChar125TermsRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
+  '/api/public/featured-products': typeof ApiPublicFeaturedProductsRoute
   '/{-$lang}/account/forgot-password': typeof Char123LangChar125AccountForgotPasswordRoute
   '/{-$lang}/account/login': typeof Char123LangChar125AccountLoginRoute
   '/{-$lang}/account/register': typeof Char123LangChar125AccountRegisterRoute
@@ -206,6 +214,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
   '/{-$lang}/terms': typeof Char123LangChar125TermsRoute
   '/{-$lang}': typeof Char123LangChar125IndexRoute
+  '/api/public/featured-products': typeof ApiPublicFeaturedProductsRoute
   '/{-$lang}/account/forgot-password': typeof Char123LangChar125AccountForgotPasswordRoute
   '/{-$lang}/account/login': typeof Char123LangChar125AccountLoginRoute
   '/{-$lang}/account/register': typeof Char123LangChar125AccountRegisterRoute
@@ -233,6 +242,7 @@ export interface FileRoutesById {
   '/{-$lang}/products': typeof Char123LangChar125ProductsRouteWithChildren
   '/{-$lang}/terms': typeof Char123LangChar125TermsRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
+  '/api/public/featured-products': typeof ApiPublicFeaturedProductsRoute
   '/{-$lang}/account/forgot-password': typeof Char123LangChar125AccountForgotPasswordRoute
   '/{-$lang}/account/login': typeof Char123LangChar125AccountLoginRoute
   '/{-$lang}/account/register': typeof Char123LangChar125AccountRegisterRoute
@@ -261,6 +271,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/products'
     | '/{-$lang}/terms'
     | '/{-$lang}/'
+    | '/api/public/featured-products'
     | '/{-$lang}/account/forgot-password'
     | '/{-$lang}/account/login'
     | '/{-$lang}/account/register'
@@ -284,6 +295,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/contact'
     | '/{-$lang}/terms'
     | '/{-$lang}'
+    | '/api/public/featured-products'
     | '/{-$lang}/account/forgot-password'
     | '/{-$lang}/account/login'
     | '/{-$lang}/account/register'
@@ -310,6 +322,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/products'
     | '/{-$lang}/terms'
     | '/{-$lang}/'
+    | '/api/public/featured-products'
     | '/{-$lang}/account/forgot-password'
     | '/{-$lang}/account/login'
     | '/{-$lang}/account/register'
@@ -337,6 +350,7 @@ export interface RootRouteChildren {
   Char123LangChar125ProductsRoute: typeof Char123LangChar125ProductsRouteWithChildren
   Char123LangChar125TermsRoute: typeof Char123LangChar125TermsRoute
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
+  ApiPublicFeaturedProductsRoute: typeof ApiPublicFeaturedProductsRoute
   Char123LangChar125CheckoutReturnRoute: typeof Char123LangChar125CheckoutReturnRoute
   ApiPublicWebhooksPaypalRoute: typeof ApiPublicWebhooksPaypalRoute
 }
@@ -497,6 +511,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125AccountForgotPasswordRouteImport
       parentRoute: typeof Char123LangChar125AccountRoute
     }
+    '/api/public/featured-products': {
+      id: '/api/public/featured-products'
+      path: '/api/public/featured-products'
+      fullPath: '/api/public/featured-products'
+      preLoaderRoute: typeof ApiPublicFeaturedProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/{-$lang}/account/orders/$orderId': {
       id: '/{-$lang}/account/orders/$orderId'
       path: '/orders/$orderId'
@@ -588,6 +609,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char123LangChar125ProductsRoute: Char123LangChar125ProductsRouteWithChildren,
   Char123LangChar125TermsRoute: Char123LangChar125TermsRoute,
   Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
+  ApiPublicFeaturedProductsRoute: ApiPublicFeaturedProductsRoute,
   Char123LangChar125CheckoutReturnRoute: Char123LangChar125CheckoutReturnRoute,
   ApiPublicWebhooksPaypalRoute: ApiPublicWebhooksPaypalRoute,
 }
