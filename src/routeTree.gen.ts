@@ -9,40 +9,35 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SitemapEnDotxmlRouteImport } from './routes/sitemap-en[.]xml'
-import { Route as SitemapArDotxmlRouteImport } from './routes/sitemap-ar[.]xml'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapArDotxmlRouteImport } from './routes/sitemap-ar[.]xml'
+import { Route as SitemapEnDotxmlRouteImport } from './routes/sitemap-en[.]xml'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
-import { Route as Char123LangChar125TermsRouteImport } from './routes/{-$lang}/terms'
-import { Route as Char123LangChar125ProductsRouteImport } from './routes/{-$lang}/products'
-import { Route as Char123LangChar125ContactRouteImport } from './routes/{-$lang}/contact'
-import { Route as Char123LangChar125CheckoutRouteImport } from './routes/{-$lang}/checkout'
-import { Route as Char123LangChar125CartRouteImport } from './routes/{-$lang}/cart'
-import { Route as Char123LangChar125BlogRouteImport } from './routes/{-$lang}/blog'
 import { Route as Char123LangChar125AccountRouteImport } from './routes/{-$lang}/account'
-import { Route as Char123LangChar125ProductsIndexRouteImport } from './routes/{-$lang}/products.index'
-import { Route as Char123LangChar125BlogIndexRouteImport } from './routes/{-$lang}/blog.index'
-import { Route as Char123LangChar125AccountIndexRouteImport } from './routes/{-$lang}/account.index'
-import { Route as Char123LangChar125ProductsProductIdRouteImport } from './routes/{-$lang}/products.$productId'
-import { Route as Char123LangChar125CheckoutReturnRouteImport } from './routes/{-$lang}/checkout_.return'
-import { Route as Char123LangChar125BlogSlugRouteImport } from './routes/{-$lang}/blog.$slug'
-import { Route as Char123LangChar125AccountWishlistRouteImport } from './routes/{-$lang}/account.wishlist'
-import { Route as Char123LangChar125AccountRegisterRouteImport } from './routes/{-$lang}/account.register'
-import { Route as Char123LangChar125AccountLoginRouteImport } from './routes/{-$lang}/account.login'
-import { Route as Char123LangChar125AccountForgotPasswordRouteImport } from './routes/{-$lang}/account.forgot-password'
+import { Route as Char123LangChar125BlogRouteImport } from './routes/{-$lang}/blog'
+import { Route as Char123LangChar125CartRouteImport } from './routes/{-$lang}/cart'
+import { Route as Char123LangChar125CheckoutRouteImport } from './routes/{-$lang}/checkout'
+import { Route as Char123LangChar125ContactRouteImport } from './routes/{-$lang}/contact'
+import { Route as Char123LangChar125ProductsRouteImport } from './routes/{-$lang}/products'
+import { Route as Char123LangChar125TermsRouteImport } from './routes/{-$lang}/terms'
 import { Route as ApiPublicFeaturedProductsRouteImport } from './routes/api/public/featured-products'
-import { Route as Char123LangChar125AccountOrdersOrderIdRouteImport } from './routes/{-$lang}/account.orders.$orderId'
+import { Route as Char123LangChar125AccountIndexRouteImport } from './routes/{-$lang}/account.index'
+import { Route as Char123LangChar125AccountForgotPasswordRouteImport } from './routes/{-$lang}/account.forgot-password'
+import { Route as Char123LangChar125AccountLoginRouteImport } from './routes/{-$lang}/account.login'
+import { Route as Char123LangChar125AccountRegisterRouteImport } from './routes/{-$lang}/account.register'
+import { Route as Char123LangChar125AccountWishlistRouteImport } from './routes/{-$lang}/account.wishlist'
+import { Route as Char123LangChar125BlogIndexRouteImport } from './routes/{-$lang}/blog.index'
+import { Route as Char123LangChar125BlogSlugRouteImport } from './routes/{-$lang}/blog.$slug'
+import { Route as Char123LangChar125CheckoutReturnRouteImport } from './routes/{-$lang}/checkout_.return'
+import { Route as Char123LangChar125ProductsIndexRouteImport } from './routes/{-$lang}/products.index'
+import { Route as Char123LangChar125ProductsProductIdRouteImport } from './routes/{-$lang}/products.$productId'
 import { Route as ApiPublicWebhooksPaypalRouteImport } from './routes/api/public/webhooks/paypal'
+import { Route as Char123LangChar125AccountOrdersOrderIdRouteImport } from './routes/{-$lang}/account.orders.$orderId'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapEnDotxmlRoute = SitemapEnDotxmlRouteImport.update({
-  id: '/sitemap-en.xml',
-  path: '/sitemap-en.xml',
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapArDotxmlRoute = SitemapArDotxmlRouteImport.update({
@@ -50,47 +45,19 @@ const SitemapArDotxmlRoute = SitemapArDotxmlRouteImport.update({
   path: '/sitemap-ar.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
-  id: '/robots.txt',
-  path: '/robots.txt',
+const SitemapEnDotxmlRoute = SitemapEnDotxmlRouteImport.update({
+  id: '/sitemap-en.xml',
+  path: '/sitemap-en.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
   id: '/{-$lang}/',
   path: '/{-$lang}/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Char123LangChar125TermsRoute = Char123LangChar125TermsRouteImport.update({
-  id: '/{-$lang}/terms',
-  path: '/{-$lang}/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Char123LangChar125ProductsRoute =
-  Char123LangChar125ProductsRouteImport.update({
-    id: '/{-$lang}/products',
-    path: '/{-$lang}/products',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const Char123LangChar125ContactRoute =
-  Char123LangChar125ContactRouteImport.update({
-    id: '/{-$lang}/contact',
-    path: '/{-$lang}/contact',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const Char123LangChar125CheckoutRoute =
-  Char123LangChar125CheckoutRouteImport.update({
-    id: '/{-$lang}/checkout',
-    path: '/{-$lang}/checkout',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const Char123LangChar125CartRoute = Char123LangChar125CartRouteImport.update({
-  id: '/{-$lang}/cart',
-  path: '/{-$lang}/cart',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Char123LangChar125BlogRoute = Char123LangChar125BlogRouteImport.update({
-  id: '/{-$lang}/blog',
-  path: '/{-$lang}/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char123LangChar125AccountRoute =
@@ -99,58 +66,49 @@ const Char123LangChar125AccountRoute =
     path: '/{-$lang}/account',
     getParentRoute: () => rootRouteImport,
   } as any)
-const Char123LangChar125ProductsIndexRoute =
-  Char123LangChar125ProductsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => Char123LangChar125ProductsRoute,
+const Char123LangChar125BlogRoute = Char123LangChar125BlogRouteImport.update({
+  id: '/{-$lang}/blog',
+  path: '/{-$lang}/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char123LangChar125CartRoute = Char123LangChar125CartRouteImport.update({
+  id: '/{-$lang}/cart',
+  path: '/{-$lang}/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char123LangChar125CheckoutRoute =
+  Char123LangChar125CheckoutRouteImport.update({
+    id: '/{-$lang}/checkout',
+    path: '/{-$lang}/checkout',
+    getParentRoute: () => rootRouteImport,
   } as any)
-const Char123LangChar125BlogIndexRoute =
-  Char123LangChar125BlogIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => Char123LangChar125BlogRoute,
+const Char123LangChar125ContactRoute =
+  Char123LangChar125ContactRouteImport.update({
+    id: '/{-$lang}/contact',
+    path: '/{-$lang}/contact',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char123LangChar125ProductsRoute =
+  Char123LangChar125ProductsRouteImport.update({
+    id: '/{-$lang}/products',
+    path: '/{-$lang}/products',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char123LangChar125TermsRoute = Char123LangChar125TermsRouteImport.update({
+  id: '/{-$lang}/terms',
+  path: '/{-$lang}/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicFeaturedProductsRoute =
+  ApiPublicFeaturedProductsRouteImport.update({
+    id: '/api/public/featured-products',
+    path: '/api/public/featured-products',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const Char123LangChar125AccountIndexRoute =
   Char123LangChar125AccountIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => Char123LangChar125AccountRoute,
-  } as any)
-const Char123LangChar125ProductsProductIdRoute =
-  Char123LangChar125ProductsProductIdRouteImport.update({
-    id: '/$productId',
-    path: '/$productId',
-    getParentRoute: () => Char123LangChar125ProductsRoute,
-  } as any)
-const Char123LangChar125CheckoutReturnRoute =
-  Char123LangChar125CheckoutReturnRouteImport.update({
-    id: '/{-$lang}/checkout_/return',
-    path: '/{-$lang}/checkout/return',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const Char123LangChar125BlogSlugRoute =
-  Char123LangChar125BlogSlugRouteImport.update({
-    id: '/$slug',
-    path: '/$slug',
-    getParentRoute: () => Char123LangChar125BlogRoute,
-  } as any)
-const Char123LangChar125AccountWishlistRoute =
-  Char123LangChar125AccountWishlistRouteImport.update({
-    id: '/wishlist',
-    path: '/wishlist',
-    getParentRoute: () => Char123LangChar125AccountRoute,
-  } as any)
-const Char123LangChar125AccountRegisterRoute =
-  Char123LangChar125AccountRegisterRouteImport.update({
-    id: '/register',
-    path: '/register',
-    getParentRoute: () => Char123LangChar125AccountRoute,
-  } as any)
-const Char123LangChar125AccountLoginRoute =
-  Char123LangChar125AccountLoginRouteImport.update({
-    id: '/login',
-    path: '/login',
     getParentRoute: () => Char123LangChar125AccountRoute,
   } as any)
 const Char123LangChar125AccountForgotPasswordRoute =
@@ -159,23 +117,65 @@ const Char123LangChar125AccountForgotPasswordRoute =
     path: '/forgot-password',
     getParentRoute: () => Char123LangChar125AccountRoute,
   } as any)
-const ApiPublicFeaturedProductsRoute =
-  ApiPublicFeaturedProductsRouteImport.update({
-    id: '/api/public/featured-products',
-    path: '/api/public/featured-products',
+const Char123LangChar125AccountLoginRoute =
+  Char123LangChar125AccountLoginRouteImport.update({
+    id: '/login',
+    path: '/login',
+    getParentRoute: () => Char123LangChar125AccountRoute,
+  } as any)
+const Char123LangChar125AccountRegisterRoute =
+  Char123LangChar125AccountRegisterRouteImport.update({
+    id: '/register',
+    path: '/register',
+    getParentRoute: () => Char123LangChar125AccountRoute,
+  } as any)
+const Char123LangChar125AccountWishlistRoute =
+  Char123LangChar125AccountWishlistRouteImport.update({
+    id: '/wishlist',
+    path: '/wishlist',
+    getParentRoute: () => Char123LangChar125AccountRoute,
+  } as any)
+const Char123LangChar125BlogIndexRoute =
+  Char123LangChar125BlogIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => Char123LangChar125BlogRoute,
+  } as any)
+const Char123LangChar125BlogSlugRoute =
+  Char123LangChar125BlogSlugRouteImport.update({
+    id: '/$slug',
+    path: '/$slug',
+    getParentRoute: () => Char123LangChar125BlogRoute,
+  } as any)
+const Char123LangChar125CheckoutReturnRoute =
+  Char123LangChar125CheckoutReturnRouteImport.update({
+    id: '/{-$lang}/checkout_/return',
+    path: '/{-$lang}/checkout/return',
     getParentRoute: () => rootRouteImport,
   } as any)
-const Char123LangChar125AccountOrdersOrderIdRoute =
-  Char123LangChar125AccountOrdersOrderIdRouteImport.update({
-    id: '/orders/$orderId',
-    path: '/orders/$orderId',
-    getParentRoute: () => Char123LangChar125AccountRoute,
+const Char123LangChar125ProductsIndexRoute =
+  Char123LangChar125ProductsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => Char123LangChar125ProductsRoute,
+  } as any)
+const Char123LangChar125ProductsProductIdRoute =
+  Char123LangChar125ProductsProductIdRouteImport.update({
+    id: '/$productId',
+    path: '/$productId',
+    getParentRoute: () => Char123LangChar125ProductsRoute,
   } as any)
 const ApiPublicWebhooksPaypalRoute = ApiPublicWebhooksPaypalRouteImport.update({
   id: '/api/public/webhooks/paypal',
   path: '/api/public/webhooks/paypal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char123LangChar125AccountOrdersOrderIdRoute =
+  Char123LangChar125AccountOrdersOrderIdRouteImport.update({
+    id: '/orders/$orderId',
+    path: '/orders/$orderId',
+    getParentRoute: () => Char123LangChar125AccountRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
@@ -357,18 +357,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap-en.xml': {
-      id: '/sitemap-en.xml'
-      path: '/sitemap-en.xml'
-      fullPath: '/sitemap-en.xml'
-      preLoaderRoute: typeof SitemapEnDotxmlRouteImport
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap-ar.xml': {
@@ -378,11 +371,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapArDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/robots.txt': {
-      id: '/robots.txt'
-      path: '/robots.txt'
-      fullPath: '/robots.txt'
-      preLoaderRoute: typeof RobotsDottxtRouteImport
+    '/sitemap-en.xml': {
+      id: '/sitemap-en.xml'
+      path: '/sitemap-en.xml'
+      fullPath: '/sitemap-en.xml'
+      preLoaderRoute: typeof SitemapEnDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/{-$lang}/': {
@@ -392,39 +392,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/{-$lang}/terms': {
-      id: '/{-$lang}/terms'
-      path: '/{-$lang}/terms'
-      fullPath: '/{-$lang}/terms'
-      preLoaderRoute: typeof Char123LangChar125TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/{-$lang}/products': {
-      id: '/{-$lang}/products'
-      path: '/{-$lang}/products'
-      fullPath: '/{-$lang}/products'
-      preLoaderRoute: typeof Char123LangChar125ProductsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/{-$lang}/contact': {
-      id: '/{-$lang}/contact'
-      path: '/{-$lang}/contact'
-      fullPath: '/{-$lang}/contact'
-      preLoaderRoute: typeof Char123LangChar125ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/{-$lang}/checkout': {
-      id: '/{-$lang}/checkout'
-      path: '/{-$lang}/checkout'
-      fullPath: '/{-$lang}/checkout'
-      preLoaderRoute: typeof Char123LangChar125CheckoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/{-$lang}/cart': {
-      id: '/{-$lang}/cart'
-      path: '/{-$lang}/cart'
-      fullPath: '/{-$lang}/cart'
-      preLoaderRoute: typeof Char123LangChar125CartRouteImport
+    '/{-$lang}/account': {
+      id: '/{-$lang}/account'
+      path: '/{-$lang}/account'
+      fullPath: '/{-$lang}/account'
+      preLoaderRoute: typeof Char123LangChar125AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/{-$lang}/blog': {
@@ -434,74 +406,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/{-$lang}/account': {
-      id: '/{-$lang}/account'
-      path: '/{-$lang}/account'
-      fullPath: '/{-$lang}/account'
-      preLoaderRoute: typeof Char123LangChar125AccountRouteImport
+    '/{-$lang}/cart': {
+      id: '/{-$lang}/cart'
+      path: '/{-$lang}/cart'
+      fullPath: '/{-$lang}/cart'
+      preLoaderRoute: typeof Char123LangChar125CartRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/{-$lang}/products/': {
-      id: '/{-$lang}/products/'
-      path: '/'
-      fullPath: '/{-$lang}/products/'
-      preLoaderRoute: typeof Char123LangChar125ProductsIndexRouteImport
-      parentRoute: typeof Char123LangChar125ProductsRoute
+    '/{-$lang}/checkout': {
+      id: '/{-$lang}/checkout'
+      path: '/{-$lang}/checkout'
+      fullPath: '/{-$lang}/checkout'
+      preLoaderRoute: typeof Char123LangChar125CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/{-$lang}/blog/': {
-      id: '/{-$lang}/blog/'
-      path: '/'
-      fullPath: '/{-$lang}/blog/'
-      preLoaderRoute: typeof Char123LangChar125BlogIndexRouteImport
-      parentRoute: typeof Char123LangChar125BlogRoute
+    '/{-$lang}/contact': {
+      id: '/{-$lang}/contact'
+      path: '/{-$lang}/contact'
+      fullPath: '/{-$lang}/contact'
+      preLoaderRoute: typeof Char123LangChar125ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/{-$lang}/products': {
+      id: '/{-$lang}/products'
+      path: '/{-$lang}/products'
+      fullPath: '/{-$lang}/products'
+      preLoaderRoute: typeof Char123LangChar125ProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/{-$lang}/terms': {
+      id: '/{-$lang}/terms'
+      path: '/{-$lang}/terms'
+      fullPath: '/{-$lang}/terms'
+      preLoaderRoute: typeof Char123LangChar125TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/featured-products': {
+      id: '/api/public/featured-products'
+      path: '/api/public/featured-products'
+      fullPath: '/api/public/featured-products'
+      preLoaderRoute: typeof ApiPublicFeaturedProductsRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/{-$lang}/account/': {
       id: '/{-$lang}/account/'
       path: '/'
       fullPath: '/{-$lang}/account/'
       preLoaderRoute: typeof Char123LangChar125AccountIndexRouteImport
-      parentRoute: typeof Char123LangChar125AccountRoute
-    }
-    '/{-$lang}/products/$productId': {
-      id: '/{-$lang}/products/$productId'
-      path: '/$productId'
-      fullPath: '/{-$lang}/products/$productId'
-      preLoaderRoute: typeof Char123LangChar125ProductsProductIdRouteImport
-      parentRoute: typeof Char123LangChar125ProductsRoute
-    }
-    '/{-$lang}/checkout_/return': {
-      id: '/{-$lang}/checkout_/return'
-      path: '/{-$lang}/checkout/return'
-      fullPath: '/{-$lang}/checkout/return'
-      preLoaderRoute: typeof Char123LangChar125CheckoutReturnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/{-$lang}/blog/$slug': {
-      id: '/{-$lang}/blog/$slug'
-      path: '/$slug'
-      fullPath: '/{-$lang}/blog/$slug'
-      preLoaderRoute: typeof Char123LangChar125BlogSlugRouteImport
-      parentRoute: typeof Char123LangChar125BlogRoute
-    }
-    '/{-$lang}/account/wishlist': {
-      id: '/{-$lang}/account/wishlist'
-      path: '/wishlist'
-      fullPath: '/{-$lang}/account/wishlist'
-      preLoaderRoute: typeof Char123LangChar125AccountWishlistRouteImport
-      parentRoute: typeof Char123LangChar125AccountRoute
-    }
-    '/{-$lang}/account/register': {
-      id: '/{-$lang}/account/register'
-      path: '/register'
-      fullPath: '/{-$lang}/account/register'
-      preLoaderRoute: typeof Char123LangChar125AccountRegisterRouteImport
-      parentRoute: typeof Char123LangChar125AccountRoute
-    }
-    '/{-$lang}/account/login': {
-      id: '/{-$lang}/account/login'
-      path: '/login'
-      fullPath: '/{-$lang}/account/login'
-      preLoaderRoute: typeof Char123LangChar125AccountLoginRouteImport
       parentRoute: typeof Char123LangChar125AccountRoute
     }
     '/{-$lang}/account/forgot-password': {
@@ -511,11 +462,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125AccountForgotPasswordRouteImport
       parentRoute: typeof Char123LangChar125AccountRoute
     }
-    '/api/public/featured-products': {
-      id: '/api/public/featured-products'
-      path: '/api/public/featured-products'
-      fullPath: '/api/public/featured-products'
-      preLoaderRoute: typeof ApiPublicFeaturedProductsRouteImport
+    '/{-$lang}/account/login': {
+      id: '/{-$lang}/account/login'
+      path: '/login'
+      fullPath: '/{-$lang}/account/login'
+      preLoaderRoute: typeof Char123LangChar125AccountLoginRouteImport
+      parentRoute: typeof Char123LangChar125AccountRoute
+    }
+    '/{-$lang}/account/register': {
+      id: '/{-$lang}/account/register'
+      path: '/register'
+      fullPath: '/{-$lang}/account/register'
+      preLoaderRoute: typeof Char123LangChar125AccountRegisterRouteImport
+      parentRoute: typeof Char123LangChar125AccountRoute
+    }
+    '/{-$lang}/account/wishlist': {
+      id: '/{-$lang}/account/wishlist'
+      path: '/wishlist'
+      fullPath: '/{-$lang}/account/wishlist'
+      preLoaderRoute: typeof Char123LangChar125AccountWishlistRouteImport
+      parentRoute: typeof Char123LangChar125AccountRoute
+    }
+    '/{-$lang}/blog/': {
+      id: '/{-$lang}/blog/'
+      path: '/'
+      fullPath: '/{-$lang}/blog/'
+      preLoaderRoute: typeof Char123LangChar125BlogIndexRouteImport
+      parentRoute: typeof Char123LangChar125BlogRoute
+    }
+    '/{-$lang}/blog/$slug': {
+      id: '/{-$lang}/blog/$slug'
+      path: '/$slug'
+      fullPath: '/{-$lang}/blog/$slug'
+      preLoaderRoute: typeof Char123LangChar125BlogSlugRouteImport
+      parentRoute: typeof Char123LangChar125BlogRoute
+    }
+    '/{-$lang}/checkout_/return': {
+      id: '/{-$lang}/checkout_/return'
+      path: '/{-$lang}/checkout/return'
+      fullPath: '/{-$lang}/checkout/return'
+      preLoaderRoute: typeof Char123LangChar125CheckoutReturnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/{-$lang}/products/': {
+      id: '/{-$lang}/products/'
+      path: '/'
+      fullPath: '/{-$lang}/products/'
+      preLoaderRoute: typeof Char123LangChar125ProductsIndexRouteImport
+      parentRoute: typeof Char123LangChar125ProductsRoute
+    }
+    '/{-$lang}/products/$productId': {
+      id: '/{-$lang}/products/$productId'
+      path: '/$productId'
+      fullPath: '/{-$lang}/products/$productId'
+      preLoaderRoute: typeof Char123LangChar125ProductsProductIdRouteImport
+      parentRoute: typeof Char123LangChar125ProductsRoute
+    }
+    '/api/public/webhooks/paypal': {
+      id: '/api/public/webhooks/paypal'
+      path: '/api/public/webhooks/paypal'
+      fullPath: '/api/public/webhooks/paypal'
+      preLoaderRoute: typeof ApiPublicWebhooksPaypalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/{-$lang}/account/orders/$orderId': {
@@ -524,13 +531,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/{-$lang}/account/orders/$orderId'
       preLoaderRoute: typeof Char123LangChar125AccountOrdersOrderIdRouteImport
       parentRoute: typeof Char123LangChar125AccountRoute
-    }
-    '/api/public/webhooks/paypal': {
-      id: '/api/public/webhooks/paypal'
-      path: '/api/public/webhooks/paypal'
-      fullPath: '/api/public/webhooks/paypal'
-      preLoaderRoute: typeof ApiPublicWebhooksPaypalRouteImport
-      parentRoute: typeof rootRouteImport
     }
   }
 }

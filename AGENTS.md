@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Product detail tab eligibility lives in `src/lib/product-tabs.ts`; keep brand-specific editorial panels separate from standard panels so other brands preserve their behavior. Content and gallery images remain managed in WooCommerce, not scraped at runtime.

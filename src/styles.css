@@ -228,3 +228,23 @@ bdi,
   text-align: end;
   unicode-bidi: isolate;
 }
+
+/* WooCommerce editorial content: preserve its markup without a facts sidebar. */
+.eculite-description {
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+}
+.eculite-description :is(p, ul, ol, table, blockquote, pre) { margin-block: 1rem; }
+.eculite-description :is(h1, h2, h3, h4, h5, h6) { margin-block: 1.5rem 0.75rem; font-weight: 700; }
+.eculite-description h1 { font-size: 1.875rem; }
+.eculite-description h2 { font-size: 1.5rem; }
+.eculite-description h3 { font-size: 1.25rem; }
+.eculite-description ul { list-style: disc; padding-inline-start: 1.5rem; }
+.eculite-description ol { list-style: decimal; padding-inline-start: 1.5rem; }
+.eculite-description img { max-width: 100%; height: auto; }
+.eculite-description table { border-collapse: collapse; width: 100%; }
+.eculite-description :is(th, td) { border: 1px solid var(--border); padding: 0.75rem; text-align: start; }
+.eculite-description th { background: var(--secondary); font-weight: 600; }
+.eculite-description a { color: var(--primary); text-decoration: underline; }
+.eculite-description :is(pre, blockquote) { background: var(--secondary); padding: 1rem; }
+.eculite-description pre { overflow-x: auto; }

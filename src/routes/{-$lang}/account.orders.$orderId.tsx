@@ -8,9 +8,10 @@ import { useAuth } from "@/components/site/AuthProvider";
 import { getMyOrder } from "@/lib/woo/customer.functions";
 import { Num } from "@/components/site/Money";
 import { useLocale } from "@/i18n/LocaleProvider";
+import { seoToMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/{-$lang}/account/orders/$orderId")({
-  head: () => ({ meta: [{ title: "Order details — ADL Automotive" }] }),
+  head: () => ({ meta: seoToMeta(undefined, { title: "Order details — ADL Automotive", description: "View your ADL Automotive order items, payment status, and delivery details." }) }),
   component: OrderDetailPage,
 });
 

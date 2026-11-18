@@ -31,6 +31,9 @@ import { seoToMeta, seoToLinks, seoToScripts } from "@/lib/seo";
 import { Money, Percent, Num } from "@/components/site/Money";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { useWishlist } from "@/hooks/use-wishlist";
+import { Button } from "@/components/ui/button";
+import { EculiteDescriptionPanel, EculiteImagesPanel } from "@/components/site/EculiteProductPanels";
+import { getProductTabIds, type ProductTabId } from "@/lib/product-tabs";
 
 export const Route = createFileRoute("/{-$lang}/products/$productId")({
   loader: ({ params, context }) =>
@@ -41,7 +44,7 @@ export const Route = createFileRoute("/{-$lang}/products/$productId")({
     }),
   head: ({ loaderData }) => {
     const woo = loaderData as WooProduct | null | undefined;
-    if (!woo) return { meta: [{ title: "Product — ADL Automotive" }] };
+    if (!woo) return { meta: seoToMeta(undefined, { title: "Product unavailable — ADL Automotive", description: "This automotive product is currently unavailable. Browse the ADL Automotive catalog." }) };
     const fallback = {
       title: `${woo.name} — ADL Automotive`,
       description:
@@ -59,7 +62,7 @@ export const Route = createFileRoute("/{-$lang}/products/$productId")({
   notFoundComponent: NotFoundView,
   errorComponent: ({ error }) => (
     <div className="grid min-h-screen place-items-center px-4 text-center">
-      <p role="alert">{error.message}</p>
+      <p role="alert">{error instanceof Error ? error.message : "Unable to load product."}</p>
     </div>
   ),
   component: ProductDetailPage,
@@ -84,16 +87,16 @@ function NotFoundView() {
   );
 }
 
-const TAB_IDS = ["features", "specs", "coverage", "downloads"] as const;
-
 function ProductDetailPage() {
   const { productId } = Route.useParams();
   const { addItem } = useCart();
   const { t } = useLocale();
+  const initialProduct = Route.useLoaderData();
   const productQuery = useQuery({
     queryKey: ["wc-product", productId],
     queryFn: () => getProduct({ data: { idOrSlug: productId } }),
     staleTime: 60_000,
+    initialData: initialProduct,
   });
 
   const woo = productQuery.data ?? null;
@@ -105,12 +108,15 @@ function ProductDetailPage() {
   const hasCoverage = !!coverageText;
   const hasDownloads = !!(woo?.downloads && woo.downloads.length > 0);
 
-  const TABS = [
-    { id: "features" as const, label: t("product.tabDescription") },
-    { id: "specs" as const, label: t("product.tabSpecs") },
-    ...(hasCoverage ? [{ id: "coverage" as const, label: t("product.tabCoverage") }] : []),
-    ...(hasDownloads ? [{ id: "downloads" as const, label: t("product.tabDownloads") }] : []),
-  ];
+  const tabLabels: Record<ProductTabId, string> = {
+    features: t("product.tabDescription"),
+    specs: t("product.tabSpecs"),
+    description: t("product.tabEculiteDescription"),
+    images: t("product.tabImages"),
+    coverage: t("product.tabCoverage"),
+    downloads: t("product.tabDownloads"),
+  };
+  const TABS = getProductTabIds(woo?.brand, hasCoverage, hasDownloads).map((id) => ({ id, label: tabLabels[id] }));
 
   useEffect(() => {
     if (woo?.id) pushRecentlyViewed(woo.id);
@@ -119,15 +125,22 @@ function ProductDetailPage() {
 
   const relatedQuery = useQuery({
     queryKey: ["wc-related", woo?.id],
-    queryFn: () => getRelatedProducts({ data: { productId: woo!.id, limit: 4 } }),
+    queryFn: () => woo?.id ? getRelatedProducts({ data: { productId: woo.id, limit: 4 } }) : Promise.resolve([]),
     enabled: !!woo?.id,
   });
 
   const [imageIndex, setImageIndex] = useState(0);
   const [qty, setQty] = useState(1);
-  const [tab, setTab] = useState<(typeof TAB_IDS)[number]>("features");
+  const [selectedTab, setTab] = useState<ProductTabId | null>(null);
+  const tab = TABS.find((item) => item.id === selectedTab)?.id ?? TABS[0]?.id;
   const [zoomOpen, setZoomOpen] = useState(false);
   const { has: hasWish, toggle: toggleWish } = useWishlist();
+
+  useEffect(() => {
+    setTab(null);
+    setImageIndex(0);
+    setZoomOpen(false);
+  }, [productId]);
 
   if (productQuery.isLoading) {
     return (
@@ -408,18 +421,22 @@ function ProductDetailPage() {
           <div className="border-b border-border">
             <div className="flex flex-wrap gap-1">
               {TABS.map((t) => (
-                <button
+                <Button
                   key={t.id}
+                  variant="ghost"
                   onClick={() => setTab(t.id)}
-                  className={`relative px-5 py-3 text-sm font-semibold transition-colors ${tab === t.id ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
+                  aria-pressed={tab === t.id}
+                  className={`relative h-auto rounded-none px-5 py-3 text-sm font-semibold transition-colors ${tab === t.id ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   {t.label}
                   {tab === t.id && <span className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-primary" />}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
           <div className="py-8">
+            {tab === "description" && <EculiteDescriptionPanel woo={woo} />}
+            {tab === "images" && <EculiteImagesPanel woo={woo} onZoom={(index) => { setImageIndex(index); setZoomOpen(true); }} />}
             {tab === "features" && <FeaturesPanel woo={woo} />}
             {tab === "specs" && <SpecsPanel woo={woo} />}
             {tab === "coverage" && hasCoverage && <CoveragePanel text={coverageText} />}

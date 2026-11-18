@@ -1,0 +1,2 @@
+- [x] Add Eculite-only Description and Images tabs using WooCommerce content and the existing zoom viewer.
+- [x] Verify brand rules and English/Arabic product pages; apply required package security update.
