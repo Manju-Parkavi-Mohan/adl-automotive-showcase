@@ -303,14 +303,11 @@ bdi,
 .eculite-description .po-wrapper-2 span {
   width: calc(50% - 0.375rem);
   font-size: 0.875rem;
+}
 
-  /* Sanitize legacy pasted HTML tables from WordPress */
-  .prose table {
-    height: auto !important;
-  }
-
-  .prose table td,
-  .prose table th {
-    height: auto !important;
-  }
+/* Sanitize legacy pasted HTML tables from WordPress */
+.prose table,
+.prose table td,
+.prose table th {
+  height: auto !important;
 }
