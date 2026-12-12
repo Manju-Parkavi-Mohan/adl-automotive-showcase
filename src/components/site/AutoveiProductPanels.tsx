@@ -106,7 +106,8 @@ interface ParsedLicense {
 
 /**
  * 3. Licenses in the Kit Panel:
- * Parses each license block (Title, SKU Code, Description) into Autovei's official table layout.
+ * Gracefully splits individual licenses even when pasted as one big block into WooCommerce,
+ * extracting the license title, part code (e.g. D2351S1021), and protocol descriptions.
  */
 export function AutoveiLicensesPanel({ woo }: { woo: WooProduct }) {
   const { t } = useLocale();
@@ -119,31 +120,42 @@ export function AutoveiLicensesPanel({ woo }: { woo: WooProduct }) {
     return <p className="text-muted-foreground">{t("product.noDescription")}</p>;
   }
 
-  // Parse license blocks
-  const licenses: ParsedLicense[] = rawValues.map((val) => {
-    const lines = val
+  // Split raw text into distinct license chunks (e.g. starts with "License " or "Tokens ")
+  const allChunks: string[] = rawValues.flatMap((val) => {
+    // If editor entered items separated by newlines or "License / Tokens"
+    const chunks = val.split(/(?=(?:License\s+|Tokens\s+))/i);
+    return chunks.map((c) => c.trim()).filter(Boolean);
+  });
+
+  // Parse each license chunk into Title, Part Code, and Description
+  const licenses: ParsedLicense[] = allChunks.map((chunk) => {
+    // Check for standard Autovei part code (e.g. D2351S1021, D2451S5010)
+    const codeMatch = chunk.match(/\b(D\d{4}[A-Z]\d{4})\b/);
+
+    if (codeMatch && codeMatch.index !== undefined) {
+      const code = codeMatch[1];
+      const title = chunk.slice(0, codeMatch.index).trim();
+      const description = chunk.slice(codeMatch.index + code.length).trim();
+      return { title: title || "License", code, description };
+    }
+
+    // Diagnostics licenses without part codes (e.g. "License MB DIAG", "License MAN DIAG")
+    const diagMatch = chunk.match(/^(License\s+[\w\s/.-]+?\s+DIAG|Tokens\s+[\w\s/.-]+)(.*)$/is);
+    if (diagMatch) {
+      return {
+        title: diagMatch[1]?.trim() ?? chunk,
+        description: diagMatch[2]?.trim() || undefined,
+      };
+    }
+
+    // Fallback: use first line as title, remainder as description
+    const lines = chunk
       .split("\n")
       .map((l) => l.trim())
       .filter(Boolean);
-
-    if (lines.length >= 3) {
-      return {
-        title: lines[0] ?? "",
-        code: lines[1] ?? "",
-        description: lines.slice(2).join(" "),
-      };
-    }
-    if (lines.length === 2) {
-      // Check if second line is a part code (short alphanumeric like D2351S1021)
-      const isCode = /^[A-Z0-9-]{4,15}$/i.test(lines[1] ?? "");
-      return {
-        title: lines[0] ?? "",
-        code: isCode ? lines[1] : undefined,
-        description: isCode ? undefined : lines[1],
-      };
-    }
     return {
-      title: lines[0] ?? val,
+      title: lines[0] ?? chunk,
+      description: lines.slice(1).join(" ") || undefined,
     };
   });
 
@@ -153,22 +165,22 @@ export function AutoveiLicensesPanel({ woo }: { woo: WooProduct }) {
         {licenses.map((lic, idx) => (
           <div
             key={`${idx}-${lic.title}`}
-            className="flex flex-col gap-3 p-4.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 hover:bg-muted/30 transition-colors"
+            className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 hover:bg-muted/30 transition-colors"
           >
-            {/* Title & Badge */}
-            <div className="flex flex-wrap items-center gap-2.5 sm:w-1/3 shrink-0">
+            {/* Title & Part Code Badge */}
+            <div className="flex flex-wrap items-center gap-2.5 sm:w-2/5 shrink-0">
               <FileKey className="h-4 w-4 text-primary shrink-0" />
               <span className="font-semibold text-foreground text-sm">{lic.title}</span>
               {lic.code && (
-                <span className="rounded-md border border-border bg-muted/80 px-2 py-0.5 font-mono text-xs font-medium text-muted-foreground">
+                <span className="rounded-md border border-primary/20 bg-primary/5 px-2 py-0.5 font-mono text-xs font-semibold text-primary">
                   {lic.code}
                 </span>
               )}
             </div>
 
             {/* Description / Operations */}
-            <div className="text-xs sm:text-sm text-muted-foreground sm:w-2/3 leading-relaxed">
-              {lic.description || "Included with full read & write protocols."}
+            <div className="text-xs sm:text-sm text-muted-foreground sm:w-3/5 leading-relaxed">
+              {lic.description || "Included in package with full read and write capabilities."}
             </div>
           </div>
         ))}
