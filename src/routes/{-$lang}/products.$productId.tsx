@@ -116,15 +116,15 @@ function ProductDetailPage() {
   const hasDownloads = !!(woo?.downloads && woo.downloads.length > 0);
 
   const tabLabels: Record<ProductTabId, string> = {
-    features: t("product.tabs.features"),
-    specs: t("product.tabs.specs"),
-    description: t("product.tabs.description", "Description"),
-    images: t("product.tabs.images", "Images"),
-    coverage: t("product.tabs.coverage"),
-    downloads: t("product.tabs.downloads"),
-    functions: t("product.tabs.functions", "Functions"),
-    supportedEcu: t("product.tabs.supportedEcu", "Supported ECU"),
-    licensesKit: t("product.tabs.licensesKit", "Licenses in the kit"),
+    features: t("product.tabDescription"),
+    specs: t("product.tabSpecs"),
+    description: t("product.tabEculiteDescription"),
+    images: t("product.tabImages"),
+    coverage: t("product.tabCoverage"),
+    downloads: t("product.tabDownloads"),
+    functions: t("product.tabFunctions"),
+    supportedEcu: t("product.tabSupportedEcu"),
+    licensesKit: t("product.tabLicensesKit"),
   };
 
   const tabIds = getProductTabIds(woo?.brand, {
@@ -133,6 +133,7 @@ function ProductDetailPage() {
     hasEcu: Boolean(woo?.attributes?.some((a) => /compatib|ecu/i.test(a.name))),
     hasLicenses: Boolean(woo?.attributes?.some((a) => /license/i.test(a.name))),
   });
+  const TABS = tabIds.map((id) => ({ id, label: tabLabels[id] }));
   useEffect(() => {
     if (woo?.id) pushRecentlyViewed(woo.id);
   }, [woo?.id]);
