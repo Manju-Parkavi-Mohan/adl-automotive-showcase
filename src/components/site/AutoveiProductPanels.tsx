@@ -120,18 +120,27 @@ export function AutoveiLicensesPanel({ woo }: { woo: WooProduct }) {
     return <p className="text-muted-foreground">{t("product.noDescription")}</p>;
   }
 
-  // Split raw text into distinct license chunks (e.g. starts with "License " or "Tokens ")
+  // Split raw text into distinct license chunks
   const allChunks: string[] = rawValues.flatMap((val) => {
-    // If editor entered items separated by newlines or "License / Tokens"
-    const chunks = val.split(/(?=(?:License\s+|Tokens\s+))/i);
+    // Only split on "License " or the exact heading "Tokens for operations"
+    const chunks = val.split(/(?=(?:License\s+|Tokens\s+for\s+operations))/i);
     return chunks.map((c) => c.trim()).filter(Boolean);
   });
 
   // Parse each license chunk into Title, Part Code, and Description
   const licenses: ParsedLicense[] = allChunks.map((chunk) => {
-    // Check for standard Autovei part code (e.g. D2351S1021, D2451S5010)
-    const codeMatch = chunk.match(/\b(D\d{4}[A-Z]\d{4})\b/);
+    // 1. Handle "Tokens for operations" specifically
+    if (/^tokens\s+for\s+operations/i.test(chunk)) {
+      return {
+        title: "Tokens for operations",
+        description:
+          chunk.replace(/^tokens\s+for\s+operations\s*/i, "").trim() ||
+          "Additional operations for tokens (price per operation)",
+      };
+    }
 
+    // 2. Check for standard Autovei part code (e.g. D2351S1021, D2451S5010)
+    const codeMatch = chunk.match(/\b(D\d{4}[A-Z]\d{4})\b/);
     if (codeMatch && codeMatch.index !== undefined) {
       const code = codeMatch[1];
       const title = chunk.slice(0, codeMatch.index).trim();
@@ -139,8 +148,8 @@ export function AutoveiLicensesPanel({ woo }: { woo: WooProduct }) {
       return { title: title || "License", code, description };
     }
 
-    // Diagnostics licenses without part codes (e.g. "License MB DIAG", "License MAN DIAG")
-    const diagMatch = chunk.match(/^(License\s+[\w\s/.-]+?\s+DIAG|Tokens\s+[\w\s/.-]+)(.*)$/is);
+    // 3. Diagnostics licenses without part codes (e.g. "License MB DIAG", "License MAN DIAG")
+    const diagMatch = chunk.match(/^(License\s+[\w\s/.-]+?\s+DIAG)(.*)$/is);
     if (diagMatch) {
       return {
         title: diagMatch[1]?.trim() ?? chunk,
@@ -148,7 +157,7 @@ export function AutoveiLicensesPanel({ woo }: { woo: WooProduct }) {
       };
     }
 
-    // Fallback: use first line as title, remainder as description
+    // 4. Fallback: use first line as title, remainder as description
     const lines = chunk
       .split("\n")
       .map((l) => l.trim())
