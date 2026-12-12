@@ -1,3 +1,4 @@
+import { AutoveiFunctionsPanel, AutoveiEcuPanel, AutoveiLicensesPanel } from "@/components/site/AutoveiProductPanels";
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -44,7 +45,13 @@ export const Route = createFileRoute("/{-$lang}/products/$productId")({
     }),
   head: ({ loaderData }) => {
     const woo = loaderData as WooProduct | null | undefined;
-    if (!woo) return { meta: seoToMeta(undefined, { title: "Product unavailable — ADL Automotive", description: "This automotive product is currently unavailable. Browse the ADL Automotive catalog." }) };
+    if (!woo)
+      return {
+        meta: seoToMeta(undefined, {
+          title: "Product unavailable — ADL Automotive",
+          description: "This automotive product is currently unavailable. Browse the ADL Automotive catalog.",
+        }),
+      };
     const fallback = {
       title: `${woo.name} — ADL Automotive`,
       description:
@@ -109,15 +116,23 @@ function ProductDetailPage() {
   const hasDownloads = !!(woo?.downloads && woo.downloads.length > 0);
 
   const tabLabels: Record<ProductTabId, string> = {
-    features: t("product.tabDescription"),
-    specs: t("product.tabSpecs"),
-    description: t("product.tabEculiteDescription"),
-    images: t("product.tabImages"),
-    coverage: t("product.tabCoverage"),
-    downloads: t("product.tabDownloads"),
+    features: t("product.tabs.features"),
+    specs: t("product.tabs.specs"),
+    description: t("product.tabs.description", "Description"),
+    images: t("product.tabs.images", "Images"),
+    coverage: t("product.tabs.coverage"),
+    downloads: t("product.tabs.downloads"),
+    functions: t("product.tabs.functions", "Functions"),
+    supportedEcu: t("product.tabs.supportedEcu", "Supported ECU"),
+    licensesKit: t("product.tabs.licensesKit", "Licenses in the kit"),
   };
-  const TABS = getProductTabIds(woo?.brand, hasCoverage, hasDownloads).map((id) => ({ id, label: tabLabels[id] }));
 
+  const tabIds = getProductTabIds(woo?.brand, {
+    hasCoverage,
+    hasDownloads,
+    hasEcu: Boolean(woo?.attributes?.some((a) => /compatib|ecu/i.test(a.name))),
+    hasLicenses: Boolean(woo?.attributes?.some((a) => /license/i.test(a.name))),
+  });
   useEffect(() => {
     if (woo?.id) pushRecentlyViewed(woo.id);
   }, [woo?.id]);
@@ -125,7 +140,7 @@ function ProductDetailPage() {
 
   const relatedQuery = useQuery({
     queryKey: ["wc-related", woo?.id],
-    queryFn: () => woo?.id ? getRelatedProducts({ data: { productId: woo.id, limit: 4 } }) : Promise.resolve([]),
+    queryFn: () => (woo?.id ? getRelatedProducts({ data: { productId: woo.id, limit: 4 } }) : Promise.resolve([])),
     enabled: !!woo?.id,
   });
 
@@ -436,11 +451,22 @@ function ProductDetailPage() {
           </div>
           <div className="py-8">
             {tab === "description" && <EculiteDescriptionPanel woo={woo} />}
-            {tab === "images" && <EculiteImagesPanel woo={woo} onZoom={(index) => { setImageIndex(index); setZoomOpen(true); }} />}
+            {tab === "images" && (
+              <EculiteImagesPanel
+                woo={woo}
+                onZoom={(index) => {
+                  setImageIndex(index);
+                  setZoomOpen(true);
+                }}
+              />
+            )}
             {tab === "features" && <FeaturesPanel woo={woo} />}
             {tab === "specs" && <SpecsPanel woo={woo} />}
             {tab === "coverage" && hasCoverage && <CoveragePanel text={coverageText} />}
             {tab === "downloads" && hasDownloads && <DownloadsPanel downloads={woo.downloads} />}
+            {tab === "functions" && <AutoveiFunctionsPanel woo={woo} />}
+            {tab === "supportedEcu" && <AutoveiEcuPanel woo={woo} />}
+            {tab === "licensesKit" && <AutoveiLicensesPanel woo={woo} />}
           </div>
         </section>
 
