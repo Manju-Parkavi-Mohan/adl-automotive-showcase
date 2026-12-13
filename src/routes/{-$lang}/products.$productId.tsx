@@ -5,6 +5,7 @@ import {
   MagicInsideKitPanel,
 } from "@/components/site/MagicMotorsportPanels";
 import { AutoveiFunctionsPanel, AutoveiEcuPanel, AutoveiLicensesPanel } from "@/components/site/AutoveiProductPanels";
+import { EngineDanceFunctionsPanel, EngineDanceCompatibleBrandsPanel } from "@/components/site/EngineDancePanels";
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -143,6 +144,7 @@ function ProductDetailPage() {
 
   const isMagicMotorsport = /magic\s*motor\s*sports?/i.test(woo?.brand?.trim() || "");
 
+  const isEngineDance = /engine\s*dance/i.test(woo?.brand?.trim() || "");
   const tabIds = getProductTabIds(woo?.brand, {
     hasCoverage,
     hasDownloads,
@@ -490,12 +492,34 @@ function ProductDetailPage() {
             {tab === "specs" && <SpecsPanel woo={woo} />}
             {tab === "coverage" && hasCoverage && <CoveragePanel text={coverageText} />}
             {tab === "downloads" && hasDownloads && <DownloadsPanel downloads={woo.downloads} />}
-            {tab === "functions" && <AutoveiFunctionsPanel woo={woo} />}
+            {tab === "functions" &&
+              (isEngineDance ? (
+                <EngineDanceFunctionsPanel
+                  woo={woo}
+                  onZoom={(index) => {
+                    setImageIndex(index);
+                    setZoomOpen(true);
+                  }}
+                />
+              ) : (
+                <AutoveiFunctionsPanel woo={woo} />
+              ))}
             {tab === "supportedEcu" && <AutoveiEcuPanel woo={woo} />}
             {tab === "licensesKit" && <AutoveiLicensesPanel woo={woo} />}
             {tab === "insideKit" && <MagicInsideKitPanel woo={woo} />}
             {tab === "ecuCompatibility" && <MagicEcuCompatibilityPanel woo={woo} />}
-            {tab === "compatibleBrands" && <MagicCompatibleBrandsPanel woo={woo} />}
+            {tab === "compatibleBrands" &&
+              (isEngineDance ? (
+                <EngineDanceCompatibleBrandsPanel
+                  woo={woo}
+                  onZoom={(index) => {
+                    setImageIndex(index);
+                    setZoomOpen(true);
+                  }}
+                />
+              ) : (
+                <MagicCompatibleBrandsPanel woo={woo} />
+              ))}
           </div>
         </section>
 
