@@ -62,6 +62,13 @@ export function getProductTabIds(brand: string | undefined, options: TabOptions 
     return tabs;
   }
 
+  // Engine Dance: Technical specifications + Features + Functions + Compatible Brands
+  if (/engine\s*dance/i.test(normalizedBrand)) {
+    const tabs: ProductTabId[] = ["specs", "features", "functions", "compatibleBrands"];
+    if (options.hasDownloads) tabs.push("downloads");
+    return tabs;
+  }
+
   // 4. Default for all other brands
   const tabs: ProductTabId[] = ["features", "specs"];
   if (options.hasCoverage) tabs.push("coverage");
