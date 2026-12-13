@@ -361,9 +361,14 @@ function ProductDetailPage() {
               </span>
             </div>
 
-            {product.description && (
+            {woo.short_description ? (
+              <div
+                className="prose prose-sm mt-5 max-w-none text-muted-foreground [&_p]:mb-2 [&_p]:leading-relaxed [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-0.5 [&_strong]:font-semibold [&_strong]:text-foreground [&_b]:font-semibold [&_b]:text-foreground"
+                dangerouslySetInnerHTML={{ __html: woo.short_description }}
+              />
+            ) : product.description ? (
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">{product.description}</p>
-            )}
+            ) : null}
 
             <div className="mt-6 rounded-xl border border-border bg-secondary p-6">
               <div className="flex flex-wrap items-end gap-3">
