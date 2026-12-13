@@ -125,6 +125,9 @@ function ProductDetailPage() {
     functions: t("product.tabFunctions"),
     supportedEcu: t("product.tabSupportedEcu"),
     licensesKit: t("product.tabLicensesKit"),
+    insideKit: t("product.tabInsideKit", "Inside the kit"),
+    ecuCompatibility: t("product.tabEcuCompatibility", "ECU Compatibility"),
+    compatibleBrands: t("product.tabCompatibleBrands", "Compatible Brands"),
   };
 
   const tabIds = getProductTabIds(woo?.brand, {
