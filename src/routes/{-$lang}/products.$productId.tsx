@@ -496,7 +496,7 @@ function ProductDetailPage() {
               (isEngineDance ? (
                 <EngineDanceFunctionsPanel
                   woo={woo}
-                  onZoom={(index) => {
+                  onZoom={(index: number) => {
                     setImageIndex(index);
                     setZoomOpen(true);
                   }}
@@ -512,7 +512,7 @@ function ProductDetailPage() {
               (isEngineDance ? (
                 <EngineDanceCompatibleBrandsPanel
                   woo={woo}
-                  onZoom={(index) => {
+                  onZoom={(index: number) => {
                     setImageIndex(index);
                     setZoomOpen(true);
                   }}
