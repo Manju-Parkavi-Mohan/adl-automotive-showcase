@@ -141,6 +141,8 @@ function ProductDetailPage() {
     /cable|adapter/i.test(woo?.name || ""),
   );
 
+  const isMagicMotorsport = /magic\s*motor\s*sports?/i.test(woo?.brand?.trim() || "");
+
   const tabIds = getProductTabIds(woo?.brand, {
     hasCoverage,
     hasDownloads,
