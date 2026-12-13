@@ -475,7 +475,8 @@ function ProductDetailPage() {
             </div>
           </div>
           <div className="py-8">
-            {tab === "description" && <EculiteDescriptionPanel woo={woo} />}
+            {tab === "description" &&
+              (isMagicMotorsport ? <MagicDescriptionPanel woo={woo} /> : <EculiteDescriptionPanel woo={woo} />)}
             {tab === "images" && (
               <EculiteImagesPanel
                 woo={woo}
@@ -495,11 +496,6 @@ function ProductDetailPage() {
             {tab === "insideKit" && <MagicInsideKitPanel woo={woo} />}
             {tab === "ecuCompatibility" && <MagicEcuCompatibilityPanel woo={woo} />}
             {tab === "compatibleBrands" && <MagicCompatibleBrandsPanel woo={woo} />}
-            {tab === "description" && /magic/i.test(woo.brand || "") ? (
-              <MagicDescriptionPanel woo={woo} />
-            ) : (
-              tab === "description" && <EculiteDescriptionPanel woo={woo} />
-            )}
           </div>
         </section>
 
