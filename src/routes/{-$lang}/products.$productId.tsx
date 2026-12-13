@@ -136,12 +136,25 @@ function ProductDetailPage() {
     compatibleBrands: t("product.tabCompatibleBrands", "Compatible Brands"),
   };
 
+  const isCableOrAccessory = Boolean(
+    woo?.categories?.some((c) => /cable|connector|access/i.test(c.slug || c.name)) ||
+    /cable|adapter/i.test(woo?.name || ""),
+  );
+
   const tabIds = getProductTabIds(woo?.brand, {
     hasCoverage,
     hasDownloads,
-    hasEcu: Boolean(woo?.attributes?.some((a) => /compatib|ecu/i.test(a.name))),
+    hasEcu: Boolean(
+      woo?.attributes?.some((a) => /compatib|ecu/i.test(a.name)) || /ECU compatibility/i.test(woo?.description || ""),
+    ),
     hasLicenses: Boolean(woo?.attributes?.some((a) => /license/i.test(a.name))),
+    hasInsideKit: Boolean(woo?.attributes?.some((a) => /kit|package/i.test(a.name)) || !isCableOrAccessory),
+    hasCompatibleBrands: Boolean(
+      woo?.attributes?.some((a) => /brand/i.test(a.name)) || /Main Compatible Brand/i.test(woo?.description || ""),
+    ),
+    isCableOrAccessory,
   });
+
   const TABS = tabIds.map((id) => ({ id, label: tabLabels[id] }));
   useEffect(() => {
     if (woo?.id) pushRecentlyViewed(woo.id);
