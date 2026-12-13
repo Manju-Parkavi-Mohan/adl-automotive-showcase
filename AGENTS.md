@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Product detail tab eligibility lives in `src/lib/product-tabs.ts`; keep brand-specific editorial panels separate from standard panels so other brands preserve their behavior. Content and gallery images remain managed in WooCommerce, not scraped at runtime.
+- Magic Motorsport panels live in `src/components/site/MagicMotorsportPanels.tsx`, with client-safe parsing in `src/lib/magic-motorsport.ts`; split only recognized standalone headings and never invent compatibility or package contents, so missing editorial data stays explicit.
