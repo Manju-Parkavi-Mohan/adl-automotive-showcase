@@ -490,6 +490,14 @@ function ProductDetailPage() {
             {tab === "functions" && <AutoveiFunctionsPanel woo={woo} />}
             {tab === "supportedEcu" && <AutoveiEcuPanel woo={woo} />}
             {tab === "licensesKit" && <AutoveiLicensesPanel woo={woo} />}
+            {tab === "insideKit" && <MagicInsideKitPanel woo={woo} />}
+            {tab === "ecuCompatibility" && <MagicEcuCompatibilityPanel woo={woo} />}
+            {tab === "compatibleBrands" && <MagicCompatibleBrandsPanel woo={woo} />}
+            {tab === "description" && /magic/i.test(woo.brand || "") ? (
+              <MagicDescriptionPanel woo={woo} />
+            ) : (
+              tab === "description" && <EculiteDescriptionPanel woo={woo} />
+            )}
           </div>
         </section>
 
