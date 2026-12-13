@@ -7,13 +7,19 @@ export type ProductTabId =
   | "downloads"
   | "functions"
   | "supportedEcu"
-  | "licensesKit";
+  | "licensesKit"
+  | "insideKit"
+  | "ecuCompatibility"
+  | "compatibleBrands";
 
 interface TabOptions {
   hasCoverage?: boolean;
   hasDownloads?: boolean;
   hasEcu?: boolean;
   hasLicenses?: boolean;
+  hasInsideKit?: boolean;
+  hasCompatibleBrands?: boolean;
+  isCableOrAccessory?: boolean;
 }
 
 /** Determines tabs based on brand and available data */
@@ -36,7 +42,27 @@ export function getProductTabIds(brand: string | undefined, options: TabOptions 
     return tabs;
   }
 
-  // 3. Default for all other brands
+  // 3. Magic Motorsport (handles "Magic Motor Sports" and "Magic Motorsport")
+  if (/magic\s*motor\s*sports?/i.test(normalizedBrand)) {
+    // Cables and adapter accessories: Description + ECU Compatibility + Compatible Brands + Inside the kit
+    if (options.isCableOrAccessory) {
+      const tabs: ProductTabId[] = ["description"];
+      if (options.hasEcu !== false) tabs.push("ecuCompatibility");
+      if (options.hasCompatibleBrands !== false) tabs.push("compatibleBrands");
+      if (options.hasInsideKit) tabs.push("insideKit");
+      if (options.hasDownloads) tabs.push("downloads");
+      return tabs;
+    }
+
+    // Programmer kits (Flex): Features + Description + Inside the kit + Specifications
+    const tabs: ProductTabId[] = ["features", "description"];
+    if (options.hasInsideKit !== false) tabs.push("insideKit");
+    tabs.push("specs");
+    if (options.hasDownloads) tabs.push("downloads");
+    return tabs;
+  }
+
+  // 4. Default for all other brands
   const tabs: ProductTabId[] = ["features", "specs"];
   if (options.hasCoverage) tabs.push("coverage");
   if (options.hasDownloads) tabs.push("downloads");
