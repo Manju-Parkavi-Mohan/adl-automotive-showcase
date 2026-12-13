@@ -51,8 +51,7 @@ export function wooToDisplay(woo: WooProduct): Product {
     brand: woo.brand ?? "ADL",
     category: cat.key,
     categoryLabel: cat.label,
-    description:
-      woo.short_description?.replace(/<[^>]+>/g, "").trim() || woo.description?.replace(/<[^>]+>/g, "").trim() || "",
+    description: stripHtml(woo.short_description) || stripHtml(woo.description) || "",
     price: woo.price,
     oldPrice: woo.on_sale && woo.regular_price > woo.price ? woo.regular_price : undefined,
     currency: "USD",
