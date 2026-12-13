@@ -1,3 +1,9 @@
+import {
+  MagicDescriptionPanel,
+  MagicEcuCompatibilityPanel,
+  MagicCompatibleBrandsPanel,
+  MagicInsideKitPanel,
+} from "@/components/site/MagicMotorsportPanels";
 import { AutoveiFunctionsPanel, AutoveiEcuPanel, AutoveiLicensesPanel } from "@/components/site/AutoveiProductPanels";
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
