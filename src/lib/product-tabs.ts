@@ -19,6 +19,9 @@ interface TabOptions {
   hasLicenses?: boolean;
   hasInsideKit?: boolean;
   hasCompatibleBrands?: boolean;
+  hasFeatures?: boolean;
+  hasFunctions?: boolean;
+  hasSpecs?: boolean;
   isCableOrAccessory?: boolean;
 }
 
@@ -62,9 +65,13 @@ export function getProductTabIds(brand: string | undefined, options: TabOptions 
     return tabs;
   }
 
-  // Engine Dance: Technical specifications + Features + Functions + Compatible Brands
+  // Engine Dance: Features + Functions + Compatible brands, each only when WordPress holds its data
   if (/engine\s*dance/i.test(normalizedBrand)) {
-    const tabs: ProductTabId[] = ["specs", "features", "functions", "compatibleBrands"];
+    const tabs: ProductTabId[] = [];
+    if (options.hasFeatures) tabs.push("features");
+    if (options.hasFunctions) tabs.push("functions");
+    if (options.hasCompatibleBrands) tabs.push("compatibleBrands");
+    if (options.hasSpecs) tabs.push("specs");
     if (options.hasDownloads) tabs.push("downloads");
     return tabs;
   }

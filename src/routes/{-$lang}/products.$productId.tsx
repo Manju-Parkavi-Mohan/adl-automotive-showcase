@@ -5,7 +5,8 @@ import {
   MagicInsideKitPanel,
 } from "@/components/site/MagicMotorsportPanels";
 import { AutoveiFunctionsPanel, AutoveiEcuPanel, AutoveiLicensesPanel } from "@/components/site/AutoveiProductPanels";
-import { EngineDanceFunctionsPanel, EngineDanceCompatibleBrandsPanel } from "@/components/site/EngineDancePanels";
+import { EngineDanceFeaturesPanel, EngineDanceMediaPanel } from "@/components/site/EngineDancePanels";
+import { engineDanceContent, ENGINE_DANCE_ATTRIBUTES } from "@/lib/engine-dance";
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -145,6 +146,7 @@ function ProductDetailPage() {
   const isMagicMotorsport = /magic\s*motor\s*sports?/i.test(woo?.brand?.trim() || "");
 
   const isEngineDance = /engine\s*dance/i.test(woo?.brand?.trim() || "");
+  const engineDance = isEngineDance && woo ? engineDanceContent(woo) : null;
   const tabIds = getProductTabIds(woo?.brand, {
     hasCoverage,
     hasDownloads,
@@ -153,9 +155,14 @@ function ProductDetailPage() {
     ),
     hasLicenses: Boolean(woo?.attributes?.some((a) => /license/i.test(a.name))),
     hasInsideKit: Boolean(woo?.attributes?.some((a) => /kit|package/i.test(a.name)) || !isCableOrAccessory),
-    hasCompatibleBrands: Boolean(
-      woo?.attributes?.some((a) => /brand/i.test(a.name)) || /Main Compatible Brand/i.test(woo?.description || ""),
-    ),
+    hasCompatibleBrands: engineDance
+      ? engineDance.compatibleBrands.length > 0
+      : Boolean(
+          woo?.attributes?.some((a) => /brand/i.test(a.name)) || /Main Compatible Brand/i.test(woo?.description || ""),
+        ),
+    hasFeatures: Boolean(engineDance && (engineDance.features.length > 0 || engineDance.descriptionHtml)),
+    hasFunctions: Boolean(engineDance && engineDance.functions.length > 0),
+    hasSpecs: Boolean(engineDance?.hasSpecs),
     isCableOrAccessory,
   });
 
@@ -176,12 +183,19 @@ function ProductDetailPage() {
   const [selectedTab, setTab] = useState<ProductTabId | null>(null);
   const tab = TABS.find((item) => item.id === selectedTab)?.id ?? TABS[0]?.id;
   const [zoomOpen, setZoomOpen] = useState(false);
+  // An image opened from a tab that is not part of the product gallery.
+  const [zoomSrc, setZoomSrc] = useState<string | null>(null);
+  const closeZoom = () => {
+    setZoomOpen(false);
+    setZoomSrc(null);
+  };
   const { has: hasWish, toggle: toggleWish } = useWishlist();
 
   useEffect(() => {
     setTab(null);
     setImageIndex(0);
     setZoomOpen(false);
+    setZoomSrc(null);
   }, [productId]);
 
   if (productQuery.isLoading) {
@@ -282,7 +296,17 @@ function ProductDetailPage() {
                 <ChevronRight className="h-3.5 w-3.5" />
               </li>
               <li>
-                <span className="text-muted-foreground">{categoryLabel}</span>
+                {woo.categories[0] ? (
+                  <Link
+                    to="/{-$lang}/products"
+                    search={{ category: String(woo.categories[0].id) }}
+                    className="hover:text-primary"
+                  >
+                    {categoryLabel}
+                  </Link>
+                ) : (
+                  <span className="text-muted-foreground">{categoryLabel}</span>
+                )}
               </li>
               <li>
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -464,6 +488,7 @@ function ProductDetailPage() {
           </div>
         </section>
 
+        {TABS.length > 0 && (
         <section className="mt-16">
           <div className="border-b border-border">
             <div className="flex flex-wrap gap-1">
@@ -493,18 +518,24 @@ function ProductDetailPage() {
                 }}
               />
             )}
-            {tab === "features" && <FeaturesPanel woo={woo} />}
-            {tab === "specs" && <SpecsPanel woo={woo} />}
+            {tab === "features" &&
+              (engineDance ? (
+                <EngineDanceFeaturesPanel entries={engineDance.features} descriptionHtml={engineDance.descriptionHtml} />
+              ) : (
+                <FeaturesPanel woo={woo} />
+              ))}
+            {tab === "specs" && (
+              <SpecsPanel woo={woo} exclude={engineDance ? Object.values(ENGINE_DANCE_ATTRIBUTES) : undefined} />
+            )}
             {tab === "coverage" && hasCoverage && <CoveragePanel text={coverageText} />}
             {tab === "downloads" && hasDownloads && <DownloadsPanel downloads={woo.downloads} />}
             {tab === "functions" &&
-              (isEngineDance ? (
-                <EngineDanceFunctionsPanel
-                  woo={woo}
-                  onZoom={(index: number) => {
-                    setImageIndex(index);
-                    setZoomOpen(true);
-                  }}
+              (engineDance ? (
+                <EngineDanceMediaPanel
+                  entries={engineDance.functions}
+                  label={tabLabels.functions}
+                  textStyle="cards"
+                  onZoom={setZoomSrc}
                 />
               ) : (
                 <AutoveiFunctionsPanel woo={woo} />
@@ -514,19 +545,19 @@ function ProductDetailPage() {
             {tab === "insideKit" && <MagicInsideKitPanel woo={woo} />}
             {tab === "ecuCompatibility" && <MagicEcuCompatibilityPanel woo={woo} />}
             {tab === "compatibleBrands" &&
-              (isEngineDance ? (
-                <EngineDanceCompatibleBrandsPanel
-                  woo={woo}
-                  onZoom={(index: number) => {
-                    setImageIndex(index);
-                    setZoomOpen(true);
-                  }}
+              (engineDance ? (
+                <EngineDanceMediaPanel
+                  entries={engineDance.compatibleBrands}
+                  label={tabLabels.compatibleBrands}
+                  textStyle="chips"
+                  onZoom={setZoomSrc}
                 />
               ) : (
                 <MagicCompatibleBrandsPanel woo={woo} />
               ))}
           </div>
         </section>
+        )}
 
         <section className="mt-16">
           <SectionHeader
@@ -550,23 +581,23 @@ function ProductDetailPage() {
         </section>
       </main>
       <Footer />
-      {zoomOpen && (
+      {(zoomOpen || zoomSrc) && (
         <div
           className="fixed inset-0 z-[100] grid place-items-center bg-black/85 p-4"
-          onClick={() => setZoomOpen(false)}
+          onClick={closeZoom}
           role="dialog"
           aria-modal="true"
         >
           <button
             type="button"
             aria-label="Close"
-            onClick={() => setZoomOpen(false)}
+            onClick={closeZoom}
             className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-sm font-semibold text-black"
           >
             ✕
           </button>
           <img
-            src={gallery[safeIndex]}
+            src={zoomSrc ?? gallery[safeIndex]}
             alt={product.name}
             className="max-h-[90vh] max-w-[95vw] object-contain"
             onClick={(e) => e.stopPropagation()}
@@ -582,7 +613,7 @@ function FeaturesPanel({ woo }: { woo: WooProduct }) {
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
       <div
-        className="prose prose-slate max-w-none text-foreground/85"
+        className="wp-content min-w-0 text-start text-foreground/85"
         dangerouslySetInnerHTML={{ __html: html || "<p>No description provided.</p>" }}
       />
       <aside className="h-fit rounded-xl border border-border bg-secondary p-6">
@@ -608,7 +639,7 @@ function FeaturesPanel({ woo }: { woo: WooProduct }) {
   );
 }
 
-function SpecsPanel({ woo }: { woo: WooProduct }) {
+function SpecsPanel({ woo, exclude }: { woo: WooProduct; exclude?: RegExp[] | undefined }) {
   const rows: Array<[string, string]> = [
     ["SKU", woo.sku || "—"],
     ["Brand", woo.brand ?? "—"],
@@ -618,6 +649,7 @@ function SpecsPanel({ woo }: { woo: WooProduct }) {
     const name = attr.name?.trim();
     if (!name) continue;
     if (name.toLowerCase() === "coverage") continue;
+    if (exclude?.some((pattern) => pattern.test(name))) continue;
     const value = (attr.options ?? []).filter(Boolean).join(", ").trim();
     if (!value) continue;
     rows.push([name, value]);

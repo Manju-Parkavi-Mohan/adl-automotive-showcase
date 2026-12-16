@@ -13,7 +13,7 @@ export function MagicDescriptionPanel({ woo }: PanelProps) {
   const { overviewHtml } = parseCableDescription(full);
   return overviewHtml ? (
     <div className="min-w-0 max-w-full overflow-x-auto text-start">
-      <div className="prose prose-slate max-w-none break-words text-foreground/85 dark:prose-invert" dangerouslySetInnerHTML={{ __html: overviewHtml }} />
+      <div className="wp-content text-foreground/85" dangerouslySetInnerHTML={{ __html: overviewHtml }} />
     </div>
   ) : <p className="text-muted-foreground">{t("product.noDescription")}</p>;
 }
