@@ -17,24 +17,11 @@ function texts(entries: EngineDanceEntry[]) {
   return entries.flatMap((entry) => (entry.kind === "text" ? [entry.text] : []));
 }
 
-/** Features: the WordPress "Features" attribute as bullets, otherwise the product description as written. */
-export function EngineDanceFeaturesPanel({ entries, descriptionHtml }: { entries: EngineDanceEntry[]; descriptionHtml: string }) {
-  const items = texts(entries);
-  if (items.length === 0) {
-    return descriptionHtml ? (
-      <div className="wp-content min-w-0 max-w-4xl text-start text-foreground/85" dangerouslySetInnerHTML={{ __html: descriptionHtml }} />
-    ) : null;
-  }
-  return (
-    <ul className="max-w-4xl space-y-3">
-      {items.map((item, index) => (
-        <li key={`${index}-${item}`} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
-          <CheckCircle2 aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-primary" />
-          <span className="min-w-0 break-words text-base leading-relaxed text-foreground/85">{item}</span>
-        </li>
-      ))}
-    </ul>
-  );
+/** Features always displays the standard WordPress product description as written. */
+export function EngineDanceFeaturesPanel({ descriptionHtml }: { descriptionHtml: string }) {
+  return descriptionHtml ? (
+    <div className="wp-content min-w-0 max-w-4xl text-start text-foreground/85" dangerouslySetInnerHTML={{ __html: descriptionHtml }} />
+  ) : null;
 }
 
 /** Functions and Compatible brands: images and text exactly as entered in the WordPress attribute. */

@@ -40,10 +40,9 @@ export function engineDanceEntries(attributes: WooAttribute[], name: RegExp): En
 export function engineDanceContent(product: { attributes: WooAttribute[]; description: string }) {
   const consumed = Object.values(ENGINE_DANCE_ATTRIBUTES);
   return {
-    features: engineDanceEntries(product.attributes, ENGINE_DANCE_ATTRIBUTES.features),
     functions: engineDanceEntries(product.attributes, ENGINE_DANCE_ATTRIBUTES.functions),
     compatibleBrands: engineDanceEntries(product.attributes, ENGINE_DANCE_ATTRIBUTES.compatibleBrands),
-    descriptionHtml: product.description.replace(/<[^>]*>|&nbsp;/g, "").trim() ? product.description : "",
+    descriptionHtml: decodeHtml(product.description.replace(/<[^>]*>/g, "")).trim() || /<img\b[^>]*\bsrc\s*=/i.test(product.description) ? product.description : "",
     hasSpecs: product.attributes.some((attribute) => {
       const name = attribute.name.trim();
       if (!name || name.toLowerCase() === "coverage" || consumed.some((pattern) => pattern.test(name))) return false;

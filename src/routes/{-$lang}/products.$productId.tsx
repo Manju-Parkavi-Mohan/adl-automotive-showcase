@@ -160,7 +160,7 @@ function ProductDetailPage() {
       : Boolean(
           woo?.attributes?.some((a) => /brand/i.test(a.name)) || /Main Compatible Brand/i.test(woo?.description || ""),
         ),
-    hasFeatures: Boolean(engineDance && (engineDance.features.length > 0 || engineDance.descriptionHtml)),
+    hasFeatures: Boolean(engineDance?.descriptionHtml),
     hasFunctions: Boolean(engineDance && engineDance.functions.length > 0),
     hasSpecs: Boolean(engineDance?.hasSpecs),
     isCableOrAccessory,
@@ -520,7 +520,7 @@ function ProductDetailPage() {
             )}
             {tab === "features" &&
               (engineDance ? (
-                <EngineDanceFeaturesPanel entries={engineDance.features} descriptionHtml={engineDance.descriptionHtml} />
+                <EngineDanceFeaturesPanel descriptionHtml={engineDance.descriptionHtml} />
               ) : (
                 <FeaturesPanel woo={woo} />
               ))}
