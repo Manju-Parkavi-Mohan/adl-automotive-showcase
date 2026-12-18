@@ -26,4 +26,20 @@ describe("brand-specific product tabs", () => {
   test("Autovei omits unavailable attribute tabs and retains downloads", () => {
     deepStrictEqual(getProductTabIds("Autovei", { hasEcu: false, hasLicenses: false, hasDownloads: true }), ["functions", "downloads"]);
   });
+  test("Magic Motorsport toolkits show Features, Description, Inside the kit, Specifications, Warranty & updates", () => {
+    deepStrictEqual(
+      getProductTabIds("Magic Motor Sports", { hasFeatures: true, hasDescription: true, hasInsideKit: true, hasWarranty: true }),
+      ["features", "description", "insideKit", "specs", "warranty"],
+    );
+    deepStrictEqual(getProductTabIds("Magic Motorsport", { hasDescription: true, hasDownloads: true }), ["description", "specs", "downloads"]);
+  });
+  test("Magic Motorsport cables show Description and one merged Compatible ECUs and brands tab", () => {
+    deepStrictEqual(
+      getProductTabIds("Magic Motor Sports", { isCableOrAccessory: true, hasDescription: true, hasEcu: true, hasCompatibleBrands: true }),
+      ["description", "ecuAndBrands"],
+    );
+    deepStrictEqual(getProductTabIds("Magic Motor Sports", { isCableOrAccessory: true, hasDescription: true, hasCompatibleBrands: true }), ["description", "ecuAndBrands"]);
+    deepStrictEqual(getProductTabIds("Magic Motor Sports", { isCableOrAccessory: true, hasDescription: true }), ["description"]);
+    deepStrictEqual(getProductTabIds("Magic Motor Sports", { isCableOrAccessory: true, hasInsideKit: true }), ["insideKit"]);
+  });
 });

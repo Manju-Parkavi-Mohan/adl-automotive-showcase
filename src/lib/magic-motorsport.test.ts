@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import { deepStrictEqual } from "node:assert";
-import { magicAttributeItems, parseCableDescription } from "./magic-motorsport";
+import { magicAttributeItems, magicContent, parseCableDescription } from "./magic-motorsport";
 
 describe("Magic Motorsport content sections", () => {
   it("splits the cable headings and retains the overview HTML", () => {
@@ -25,5 +25,28 @@ describe("Magic Motorsport content sections", () => {
       { id: 0, name: "Inside the kit", options: ["1x Base Module\n1x OBD Cable"] },
       { id: 0, name: "License kit", options: ["Not package contents"] },
     ], /^Inside the kit$/i), ["1x Base Module", "1x OBD Cable"]);
+  });
+  it("fills each tab only from WordPress data and leaves the rest empty", () => {
+    deepStrictEqual(magicContent({ description: "<p>&nbsp;</p>", attributes: [] }), {
+      descriptionHtml: "", features: [], ecu: [], brands: [], insideKit: [], warranty: [],
+    });
+    deepStrictEqual(magicContent({
+      description: "<p>Flex kit.</p>",
+      attributes: [
+        { id: 0, name: "Features", options: ["Fast\nSafe"] },
+        { id: 0, name: "Inside Kit", options: ["FLX2.75"] },
+        { id: 0, name: "Warranty &amp; updates", options: ["2 years warranty"] },
+        { id: 0, name: "Compatible brand", options: ["Dodge"] },
+      ],
+    }), {
+      descriptionHtml: "<p>Flex kit.</p>", features: ["Fast", "Safe"], ecu: [], brands: ["Dodge"], insideKit: ["FLX2.75"], warranty: ["2 years warranty"],
+    });
+  });
+  it("prefers attributes over lists typed into the description", () => {
+    const content = magicContent({
+      description: "<p>Cable.</p><p>ECU compatibility:</p><p>MCM2</p>",
+      attributes: [{ id: 0, name: "ECU Compatibility", options: ["CM2250"] }],
+    });
+    deepStrictEqual([content.descriptionHtml, content.ecu], ["<p>Cable.</p>", ["CM2250"]]);
   });
 });

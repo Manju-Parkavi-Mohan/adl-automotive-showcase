@@ -1,9 +1,5 @@
-import {
-  MagicDescriptionPanel,
-  MagicEcuCompatibilityPanel,
-  MagicCompatibleBrandsPanel,
-  MagicInsideKitPanel,
-} from "@/components/site/MagicMotorsportPanels";
+import { MagicDescriptionPanel, MagicListPanel, MagicCompatibilityPanel } from "@/components/site/MagicMotorsportPanels";
+import { magicContent, MAGIC_ATTRIBUTES } from "@/lib/magic-motorsport";
 import { AutoveiFunctionsPanel, AutoveiEcuPanel, AutoveiLicensesPanel } from "@/components/site/AutoveiProductPanels";
 import { EngineDanceFeaturesPanel, EngineDanceMediaPanel } from "@/components/site/EngineDancePanels";
 import { engineDanceContent, ENGINE_DANCE_ATTRIBUTES } from "@/lib/engine-dance";
@@ -134,7 +130,8 @@ function ProductDetailPage() {
     supportedEcu: t("product.tabSupportedEcu"),
     licensesKit: t("product.tabLicensesKit"),
     insideKit: t("product.tabInsideKit", "Inside the kit"),
-    ecuCompatibility: t("product.tabEcuCompatibility", "ECU Compatibility"),
+    ecuAndBrands: t("product.tabEcuAndBrands", "Compatible ECUs and brands"),
+    warranty: t("product.tabWarranty", "Warranty & updates"),
     compatibleBrands: t("product.tabCompatibleBrands", "Compatible Brands"),
   };
 
@@ -144,25 +141,26 @@ function ProductDetailPage() {
   );
 
   const isMagicMotorsport = /magic\s*motor\s*sports?/i.test(woo?.brand?.trim() || "");
+  const magic = isMagicMotorsport && woo ? magicContent(woo) : null;
 
   const isEngineDance = /engine\s*dance/i.test(woo?.brand?.trim() || "");
   const engineDance = isEngineDance && woo ? engineDanceContent(woo) : null;
   const tabIds = getProductTabIds(woo?.brand, {
     hasCoverage,
     hasDownloads,
-    hasEcu: Boolean(
-      woo?.attributes?.some((a) => /compatib|ecu/i.test(a.name)) || /ECU compatibility/i.test(woo?.description || ""),
-    ),
-    hasLicenses: Boolean(woo?.attributes?.some((a) => /license/i.test(a.name))),
-    hasInsideKit: Boolean(woo?.attributes?.some((a) => /kit|package/i.test(a.name)) || !isCableOrAccessory),
-    hasCompatibleBrands: engineDance
-      ? engineDance.compatibleBrands.length > 0
+    hasEcu: magic
+      ? magic.ecu.length > 0
       : Boolean(
-          woo?.attributes?.some((a) => /brand/i.test(a.name)) || /Main Compatible Brand/i.test(woo?.description || ""),
+          woo?.attributes?.some((a) => /compatib|ecu/i.test(a.name)) || /ECU compatibility/i.test(woo?.description || ""),
         ),
-    hasFeatures: Boolean(engineDance?.descriptionHtml),
+    hasLicenses: Boolean(woo?.attributes?.some((a) => /license/i.test(a.name))),
+    hasInsideKit: Boolean(magic && magic.insideKit.length > 0),
+    hasCompatibleBrands: Boolean((engineDance?.compatibleBrands.length ?? 0) > 0 || (magic?.brands.length ?? 0) > 0),
+    hasFeatures: Boolean(engineDance?.descriptionHtml || (magic && magic.features.length > 0)),
     hasFunctions: Boolean(engineDance && engineDance.functions.length > 0),
     hasSpecs: Boolean(engineDance?.hasSpecs),
+    hasDescription: Boolean(magic?.descriptionHtml),
+    hasWarranty: Boolean(magic && magic.warranty.length > 0),
     isCableOrAccessory,
   });
 
@@ -508,7 +506,7 @@ function ProductDetailPage() {
           </div>
           <div className="py-8">
             {tab === "description" &&
-              (isMagicMotorsport ? <MagicDescriptionPanel woo={woo} /> : <EculiteDescriptionPanel woo={woo} />)}
+              (magic ? <MagicDescriptionPanel html={magic.descriptionHtml} /> : <EculiteDescriptionPanel woo={woo} />)}
             {tab === "images" && (
               <EculiteImagesPanel
                 woo={woo}
@@ -521,11 +519,13 @@ function ProductDetailPage() {
             {tab === "features" &&
               (engineDance ? (
                 <EngineDanceFeaturesPanel descriptionHtml={engineDance.descriptionHtml} />
+              ) : magic ? (
+                <MagicListPanel kind="features" items={magic.features} label={tabLabels.features} />
               ) : (
                 <FeaturesPanel woo={woo} />
               ))}
             {tab === "specs" && (
-              <SpecsPanel woo={woo} exclude={engineDance ? Object.values(ENGINE_DANCE_ATTRIBUTES) : undefined} />
+              <SpecsPanel woo={woo} exclude={engineDance ? Object.values(ENGINE_DANCE_ATTRIBUTES) : magic ? Object.values(MAGIC_ATTRIBUTES) : undefined} />
             )}
             {tab === "coverage" && hasCoverage && <CoveragePanel text={coverageText} />}
             {tab === "downloads" && hasDownloads && <DownloadsPanel downloads={woo.downloads} />}
@@ -542,8 +542,13 @@ function ProductDetailPage() {
               ))}
             {tab === "supportedEcu" && <AutoveiEcuPanel woo={woo} />}
             {tab === "licensesKit" && <AutoveiLicensesPanel woo={woo} />}
-            {tab === "insideKit" && <MagicInsideKitPanel woo={woo} />}
-            {tab === "ecuCompatibility" && <MagicEcuCompatibilityPanel woo={woo} />}
+            {tab === "insideKit" && magic && (
+              <MagicListPanel kind="insideKit" items={magic.insideKit} label={tabLabels.insideKit} />
+            )}
+            {tab === "warranty" && magic && (
+              <MagicListPanel kind="warranty" items={magic.warranty} label={tabLabels.warranty} />
+            )}
+            {tab === "ecuAndBrands" && magic && <MagicCompatibilityPanel ecu={magic.ecu} brands={magic.brands} />}
             {tab === "compatibleBrands" &&
               (engineDance ? (
                 <EngineDanceMediaPanel
@@ -552,9 +557,7 @@ function ProductDetailPage() {
                   textStyle="chips"
                   onZoom={setZoomSrc}
                 />
-              ) : (
-                <MagicCompatibleBrandsPanel woo={woo} />
-              ))}
+              ) : null)}
           </div>
         </section>
         )}

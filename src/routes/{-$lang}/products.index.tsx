@@ -12,18 +12,10 @@ import { wooToDisplay } from "@/lib/woo/adapter";
 import { getYoastForUrl } from "@/lib/wp/yoast.functions";
 import { seoToMeta, seoToLinks, seoToScripts } from "@/lib/seo";
 import { useLocale, useT } from "@/i18n/LocaleProvider";
+import { parseCatalogSearch, type CatalogSearch } from "@/lib/catalog-search";
 
 export const Route = createFileRoute("/{-$lang}/products/")({
-  validateSearch: (search) => {
-    const result: { search?: string; category?: string } = {};
-    if (typeof search.search === "string" && search.search.trim()) {
-      result.search = search.search;
-    }
-    if (typeof search.category === "string" && search.category.trim()) {
-      result.category = search.category;
-    }
-    return result;
-  },
+  validateSearch: (search: Record<string, unknown>): CatalogSearch => parseCatalogSearch(search),
   loader: ({ context }) =>
     context.queryClient.ensureQueryData({
       queryKey: ["yoast", "/shop"],
@@ -76,19 +68,32 @@ function sortToWoo(id: (typeof SORT_OPTIONS)[number]["id"]) {
 }
 
 function ProductsPage() {
-  const { search: searchParam, category: categoryParam } = Route.useSearch();
+  const urlSearch = Route.useSearch();
+  const { search: searchParam, category: categoryParam } = urlSearch;
   const navigate = Route.useNavigate();
   const { t } = useLocale();
   const [view, setView] = useState<"grid" | "list">("grid");
-  const [sort, setSort] = useState<(typeof SORT_OPTIONS)[number]["id"]>("featured");
-  const [page, setPage] = useState(1);
+  // Filters, sort and page live in the address, so Back from a product restores them.
+  const sort = SORT_OPTIONS.find((o) => o.id === urlSearch.sort)?.id ?? "featured";
+  const page = urlSearch.page ?? 1;
   const categorySlugs = useMemo(() => categoryParam?.split(",").filter(Boolean) ?? [], [categoryParam]);
-  const [brands, setBrands] = useState<string[]>([]);
-  const [priceIds, setPriceIds] = useState<string[]>([]);
-  const [inStockOnly, setInStockOnly] = useState(false);
-  const [onSaleOnly, setOnSaleOnly] = useState(false);
+  const brands = useMemo(() => urlSearch.brand?.split(",").filter(Boolean) ?? [], [urlSearch.brand]);
+  const priceIds = useMemo(() => urlSearch.price?.split(",").filter(Boolean) ?? [], [urlSearch.price]);
+  const inStockOnly = urlSearch.inStock === true;
+  const onSaleOnly = urlSearch.onSale === true;
   const [minRating, setMinRating] = useState(0);
   const [filtersOpen, setFiltersOpen] = useState(false);
+
+  /** Any filter change returns to page 1 unless the change itself sets the page. */
+  const updateSearch = (patch: Record<string, unknown>, replace = true) =>
+    navigate({
+      to: ".",
+      replace,
+      resetScroll: false,
+      search: (prev: Record<string, unknown>) => parseCatalogSearch({ ...prev, page: undefined, ...patch }),
+    });
+  const toggleIn = (value: string, list: string[]) =>
+    (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]).join(",");
 
   const wooSort = sortToWoo(sort);
   const priceRange = useMemo(() => {
@@ -114,16 +119,7 @@ function ProductsPage() {
     staleTime: 5 * 60_000,
   });
 
-  const toggleCategory = (slug: string) => {
-    const next: string[] = categorySlugs.includes(slug)
-      ? categorySlugs.filter((v: string) => v !== slug)
-      : [...categorySlugs, slug];
-    setPage(1);
-    navigate({
-      to: ".",
-      search: (prev: Record<string, unknown>) => ({ ...prev, category: next.length ? next.join(",") : undefined }),
-    });
-  };
+  const toggleCategory = (slug: string) => updateSearch({ category: toggleIn(slug, categorySlugs) });
 
   const productsQuery = useQuery({
     queryKey: [
@@ -168,26 +164,11 @@ function ProductsPage() {
       .map((c) => ({ value: String(c.id), label: c.name, count: c.count })),
   }));
 
-  const clearSearch = () => {
-    navigate({
-      to: ".",
-      search: (prev: Record<string, unknown>) => ({ ...prev, search: undefined, category: undefined }),
-    });
-  };
+  const clearSearch = () => updateSearch({ search: undefined, category: undefined });
 
   const resetAll = () => {
-    setBrands([]);
-    setPriceIds([]);
-    setInStockOnly(false);
-    setOnSaleOnly(false);
     setMinRating(0);
-    setPage(1);
-    navigate({ search: () => ({}) });
-  };
-
-  const toggle = <T,>(value: T, list: T[], set: (v: T[]) => void) => {
-    set(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
-    setPage(1);
+    navigate({ to: ".", replace: true, resetScroll: false, search: () => ({}) });
   };
 
   const activeCount =
@@ -293,10 +274,7 @@ function ProductsPage() {
             <div className="relative">
               <select
                 value={sort}
-                onChange={(e) => {
-                  setSort(e.target.value as typeof sort);
-                  setPage(1);
-                }}
+                onChange={(e) => updateSearch({ sort: e.target.value })}
                 className="h-10 appearance-none rounded-md border border-border bg-white ps-3 pe-9 text-sm font-medium outline-none focus:border-primary"
                 aria-label={t("products.sortLabel", "Sort by")}
               >
@@ -345,20 +323,11 @@ function ProductsPage() {
               onSaleOnly={onSaleOnly}
               minRating={minRating}
               onToggleCategory={toggleCategory}
-              onToggleBrand={(b) => toggle(b, brands, setBrands)}
-              onTogglePrice={(p) => toggle(p, priceIds, setPriceIds)}
-              setInStockOnly={(v) => {
-                setInStockOnly(v);
-                setPage(1);
-              }}
-              setOnSaleOnly={(v) => {
-                setOnSaleOnly(v);
-                setPage(1);
-              }}
-              setMinRating={(v) => {
-                setMinRating(v);
-                setPage(1);
-              }}
+              onToggleBrand={(b) => updateSearch({ brand: toggleIn(b, brands) })}
+              onTogglePrice={(p) => updateSearch({ price: toggleIn(p, priceIds) })}
+              setInStockOnly={(v) => updateSearch({ inStock: v })}
+              setOnSaleOnly={(v) => updateSearch({ onSale: v })}
+              setMinRating={setMinRating}
               onReset={resetAll}
             />
           </aside>
@@ -386,20 +355,11 @@ function ProductsPage() {
                   onSaleOnly={onSaleOnly}
                   minRating={minRating}
                   onToggleCategory={toggleCategory}
-                  onToggleBrand={(b) => toggle(b, brands, setBrands)}
-                  onTogglePrice={(p) => toggle(p, priceIds, setPriceIds)}
-                  setInStockOnly={(v) => {
-                    setInStockOnly(v);
-                    setPage(1);
-                  }}
-                  setOnSaleOnly={(v) => {
-                    setOnSaleOnly(v);
-                    setPage(1);
-                  }}
-                  setMinRating={(v) => {
-                    setMinRating(v);
-                    setPage(1);
-                  }}
+                  onToggleBrand={(b) => updateSearch({ brand: toggleIn(b, brands) })}
+                  onTogglePrice={(p) => updateSearch({ price: toggleIn(p, priceIds) })}
+                  setInStockOnly={(v) => updateSearch({ inStock: v })}
+                  setOnSaleOnly={(v) => updateSearch({ onSale: v })}
+                  setMinRating={setMinRating}
                   onReset={resetAll}
                 />
               </div>
@@ -445,7 +405,7 @@ function ProductsPage() {
             )}
 
             {/* Pagination */}
-            {totalPages > 1 && <Pagination page={safePage} total={totalPages} onChange={setPage} />}
+            {totalPages > 1 && <Pagination page={safePage} total={totalPages} onChange={(p) => updateSearch({ page: p }, false)} />}
           </div>
         </div>
       </div>

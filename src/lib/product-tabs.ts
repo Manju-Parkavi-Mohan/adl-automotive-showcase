@@ -9,7 +9,8 @@ export type ProductTabId =
   | "supportedEcu"
   | "licensesKit"
   | "insideKit"
-  | "ecuCompatibility"
+  | "ecuAndBrands"
+  | "warranty"
   | "compatibleBrands";
 
 interface TabOptions {
@@ -22,6 +23,8 @@ interface TabOptions {
   hasFeatures?: boolean;
   hasFunctions?: boolean;
   hasSpecs?: boolean;
+  hasDescription?: boolean;
+  hasWarranty?: boolean;
   isCableOrAccessory?: boolean;
 }
 
@@ -47,20 +50,23 @@ export function getProductTabIds(brand: string | undefined, options: TabOptions 
 
   // 3. Magic Motorsport (handles "Magic Motor Sports" and "Magic Motorsport")
   if (/magic\s*motor\s*sports?/i.test(normalizedBrand)) {
-    // Cables and adapter accessories: Description + ECU Compatibility + Compatible Brands + Inside the kit
+    // Cables and adapters: Description + Compatible ECUs and brands, each only when WordPress holds its data
     if (options.isCableOrAccessory) {
-      const tabs: ProductTabId[] = ["description"];
-      if (options.hasEcu !== false) tabs.push("ecuCompatibility");
-      if (options.hasCompatibleBrands !== false) tabs.push("compatibleBrands");
+      const tabs: ProductTabId[] = [];
+      if (options.hasDescription) tabs.push("description");
+      if (options.hasEcu || options.hasCompatibleBrands) tabs.push("ecuAndBrands");
       if (options.hasInsideKit) tabs.push("insideKit");
       if (options.hasDownloads) tabs.push("downloads");
       return tabs;
     }
 
-    // Programmer kits (Flex): Features + Description + Inside the kit + Specifications
-    const tabs: ProductTabId[] = ["features", "description"];
-    if (options.hasInsideKit !== false) tabs.push("insideKit");
+    // Toolkits and programmers: Features + Description + Inside the kit + Specifications + Warranty & updates
+    const tabs: ProductTabId[] = [];
+    if (options.hasFeatures) tabs.push("features");
+    if (options.hasDescription) tabs.push("description");
+    if (options.hasInsideKit) tabs.push("insideKit");
     tabs.push("specs");
+    if (options.hasWarranty) tabs.push("warranty");
     if (options.hasDownloads) tabs.push("downloads");
     return tabs;
   }
